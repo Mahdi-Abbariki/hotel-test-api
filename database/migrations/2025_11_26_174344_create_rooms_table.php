@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
             $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
-            $table->string('room_number', 100)->index();
+            $table->string('number', 100)->index();
             $table->unsignedInteger('capacity')->default(1)->index();
             $table->unsignedInteger('price')->index();
             $table->json('meta')->nullable();

@@ -19,7 +19,7 @@ class RoomFactory extends Factory
     {
         return [
             'hotel_id' => Hotel::factory(),
-            'room_number' => $this->faker->unique()->numberBetween(100, 999),
+            'number' => $this->faker->unique()->numberBetween(100, 999),
             'price' => $this->faker->numberBetween(50, 350),
             'capacity' => $this->faker->numberBetween(1, 6),
         ];
