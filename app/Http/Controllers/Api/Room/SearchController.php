@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Room\SearchRequest;
 use App\Models\Room;
 use App\Services\Room\RoomService;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
 
+#[Group('Rooms')]
 class SearchController extends Controller
 {
     public function __construct(private readonly RoomService $service) {}

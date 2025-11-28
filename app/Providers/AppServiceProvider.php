@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Events\BookingCancelledEvent;
+use App\Events\BookingConfirmedEvent;
 use App\Events\BookingCreatedEvent;
 use App\Listeners\AuditBookingCancellationListener;
+use App\Listeners\AuditBookingConfirmedListener;
 use App\Listeners\AuditBookingCreationListener;
 use App\Listeners\BookingCancelledListener;
 use Dedoc\Scramble\Scramble;
@@ -41,6 +43,16 @@ class AppServiceProvider extends ServiceProvider
             BookingCreatedEvent::class,
             AuditBookingCreationListener::class,
         );
+
+        Event::listen(
+            BookingConfirmedEvent::class,
+            AuditBookingConfirmedListener::class,
+        );
+
+        //        Event::listen(
+        //            BookingConfirmedEvent::class,
+        //            SendConfirmationEmail::class,
+        //        );
 
         Scramble::configure()
             ->withDocumentTransformers(function (OpenApi $openApi) {

@@ -4,6 +4,7 @@ namespace App\Services\Booking;
 
 use App\Enums\BookingStatusesEnum;
 use App\Events\BookingCancelledEvent;
+use App\Events\BookingConfirmedEvent;
 use App\Events\BookingCreatedEvent;
 use App\Exceptions\BookingConflictException;
 use App\Exceptions\RoomLockedException;
@@ -77,8 +78,7 @@ class BookingService
         $this->repository->update($booking, ['status' => BookingStatusesEnum::confirmed]);
         $this->roomLockService->release($booking->room_id);
 
-        // Send confirmation email via queue
-        // SendConfirmationEmailJob::dispatch($booking);
+        event(new BookingConfirmedEvent($booking));
 
         return $booking;
     }

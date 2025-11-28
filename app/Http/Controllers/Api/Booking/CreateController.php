@@ -8,7 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Booking\CreateRequest;
 use App\Http\Resources\BookingResource;
 use App\Services\Booking\BookingService;
+use Dedoc\Scramble\Attributes\Group;
 
+#[Group('Booking')]
 class CreateController extends Controller
 {
     public function __construct(private readonly BookingService $service) {}
@@ -23,6 +25,6 @@ class CreateController extends Controller
             return response()->validationError('Room Locked');
         }
 
-        return response()->json(new BookingResource($booking), 201);
+        return response()->json(new BookingResource($booking));
     }
 }

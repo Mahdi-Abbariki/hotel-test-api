@@ -13,6 +13,7 @@ Route::prefix('v1')->name('v1.')->group(function () {
 
         Route::prefix('bookings')->name('bookings.')->group(function () {
             Route::post('', \App\Http\Controllers\Api\Booking\CreateController::class)->name('store');
+            Route::put('{id}', \App\Http\Controllers\Api\Booking\ConfirmController::class)->name('confirm');
             Route::delete('{id}', \App\Http\Controllers\Api\Booking\DestroyController::class)->name('destroy');
         });
 
