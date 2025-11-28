@@ -2,17 +2,25 @@
 
 namespace App\Models;
 
+use App\Enums\BookingAuditActionsEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 class BookingAudit extends Model
 {
+    protected $fillable = [
+        'booking_id',
+        'user_id',
+        'action',
+        'data',
+    ];
+
     protected function casts(): array
     {
         return [
-            'old_data' => 'array',
-            'new_data' => 'array',
+            'action' => BookingAuditActionsEnum::class,
+            'data' => 'array',
         ];
     }
 

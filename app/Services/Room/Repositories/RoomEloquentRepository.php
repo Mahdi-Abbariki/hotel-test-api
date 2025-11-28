@@ -38,4 +38,11 @@ class RoomEloquentRepository implements RoomRepositoryInterface
 
             ->paginate(page: $page);
     }
+
+    public function findOrFail(int $id, array $columns = ['*']): Room
+    {
+        return Room::query()
+            ->select($columns)
+            ->findOrFail($id);
+    }
 }

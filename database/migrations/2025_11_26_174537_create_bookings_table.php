@@ -26,6 +26,7 @@ return new class extends Migration
             $table->unsignedBigInteger('total_price');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

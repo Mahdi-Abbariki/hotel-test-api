@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookingStatusesEnum;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,10 @@ class Booking extends Model
 {
     use HasUlids, SoftDeletes;
 
+    protected $fillable = [
+        'room_id', 'user_id', 'start_date', 'end_date', 'total_price', 'status',
+    ];
+
     protected function casts(): array
     {
         return [
@@ -22,6 +27,18 @@ class Booking extends Model
             'end_date' => 'date:Y-m-d',
             'status' => BookingStatusesEnum::class,
         ];
+    }
+
+    // Scopes
+    #[Scope]
+    protected function overlaps($query, $roomId, $start, $end)
+    {
+        return $query->where('room_id', $roomId)
+            ->whereIn('status', [BookingStatusesEnum::pending, BookingStatusesEnum::confirmed])
+            ->where(function ($q) use ($start, $end) {
+                $q->where('start_date', '<', $end)
+                    ->where('end_date', '>', $start);
+            });
     }
 
     // Relationships

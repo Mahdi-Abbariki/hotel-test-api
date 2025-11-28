@@ -16,8 +16,7 @@ return new class extends Migration
             $table->foreignUlid('booking_id')->constrained()->cascadeOnDelete();
             $table->foreignUlid('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('action'); // created, updated, cancelled, payment_failed
-            $table->json('old_data')->nullable();
-            $table->json('new_data')->nullable();
+            $table->json('data')->nullable();
             $table->timestamps();
 
             $table->index(['booking_id', 'action']);

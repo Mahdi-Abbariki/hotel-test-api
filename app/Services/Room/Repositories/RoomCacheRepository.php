@@ -2,13 +2,14 @@
 
 namespace App\Services\Room\Repositories;
 
+use App\Models\Room;
 use App\Services\Room\Contracts\RoomRepositoryInterface;
 use Illuminate\Cache\CacheManager;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class RoomCacheRepository implements RoomRepositoryInterface
 {
-    private static $ttl = 3600;
+    private static int $ttl = 3600;
 
     public function __construct(
         private readonly RoomRepositoryInterface $repository,
@@ -23,6 +24,16 @@ class RoomCacheRepository implements RoomRepositoryInterface
         return $this->cache->tags(['rooms'])->remember($key, self::$ttl, function () use ($filter) {
             return $this->repository->search($filter);
         });
+    }
+
+    public function findOrFail(int $id, array $columns = ['*']): Room
+    {
+        $key = 'rooms:model:'.$id;
+
+        return $this->cache->tags(['rooms'])->remember($key, self::$ttl, function () use ($id, $columns) {
+            return $this->repository->findOrFail($id, $columns);
+        });
+
     }
 
     private function getSearchCacheKey(array $filter, int $page): string
