@@ -11,8 +11,8 @@ class RoomService
         private readonly RoomRepositoryInterface $repository
     ) {}
 
-    public function search(array $filters): LengthAwarePaginator
+    public function search(array $filters, int $page = 1): LengthAwarePaginator
     {
-        return $this->repository->search($filters);
+        return $this->repository->search($filters, $page);
     }
 }

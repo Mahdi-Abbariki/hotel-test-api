@@ -6,5 +6,5 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 interface RoomRepositoryInterface
 {
-    public function search(array $filter): LengthAwarePaginator;
+    public function search(array $filter, int $page = 1): LengthAwarePaginator;
 }

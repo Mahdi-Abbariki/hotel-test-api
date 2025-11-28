@@ -36,8 +36,10 @@ class SearchController extends Controller
      */
     public function __invoke(SearchRequest $request): JsonResponse
     {
+        $page = $request->integer('page', 1);
+
         $rooms = $this->service
-            ->search($request->validated())
+            ->search($request->validated(), $page)
             ->through(fn (Room $room) => $room->toResource());
 
         return response()->json($rooms);

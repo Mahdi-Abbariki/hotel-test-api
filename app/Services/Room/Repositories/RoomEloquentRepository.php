@@ -9,7 +9,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class RoomEloquentRepository implements RoomRepositoryInterface
 {
-    public function search(array $filter): LengthAwarePaginator
+    public function search(array $filter, int $page = 1): LengthAwarePaginator
     {
         return Room::query()
             ->with(['amenities'])
@@ -36,6 +36,6 @@ class RoomEloquentRepository implements RoomRepositoryInterface
                 })
             )
 
-            ->paginate();
+            ->paginate(page: $page);
     }
 }
